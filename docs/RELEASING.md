@@ -17,7 +17,7 @@ Only maintainers can release: the signing secrets live in a protected environmen
 5. **Approve the run:** GitHub → Actions → Release → *Review deployments* → `release` → Approve.
 6. **Check the draft:** download the DMG from the draft release and open it on a Mac that has never run a development build. It must open without a Gatekeeper warning. Check the version in Settings → About.
 7. **Publish the release** on GitHub.
-8. **Turn on the in-app update:** merge the "Voicr X.Y.Z update feed" pull request the workflow opened in the website repo. Cloudflare Pages deploys it, and installed copies see the update within a day. Merge it only after step 7: until the release is published, the download link returns 404.
+8. **Turn on the in-app update:** merge the "Voicr X.Y.Z update feed" pull request the workflow opened in [VoicrApp/website](https://github.com/VoicrApp/website). Its CI builds the site; once merged, `main` deploys to Cloudflare Pages, and installed copies see the update within a day. Merge it only after step 7: until the release is published, the download link returns 404.
 
 ### Test runs
 
@@ -52,13 +52,14 @@ Repository → Settings → Environments → **`release`**:
 | `DEVELOPER_ID_P12_PASSWORD` | The .p12 export password |
 | `KEYCHAIN_PASSWORD` | Any random string; it protects the temporary keychain on the runner |
 | `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` | An App Store Connect API key with the Developer role (Users and Access → Integrations → Team Keys), used for notarization. `ASC_KEY_P8` is the contents of the .p8 file |
-| `WEBSITE_REPO_TOKEN` | Optional. A fine-grained token with Contents and Pull requests write access to the website repo only. Without it, update `public/version.json` by hand with `scripts/version_json.py` |
+| `WEBSITE_REPO_TOKEN` | Optional. A fine-grained personal access token: resource owner **VoicrApp**, repository access **only `VoicrApp/website`**, permissions **Contents: read and write** and **Pull requests: read and write**. Without it, update `public/version.json` on the website by hand with `scripts/version_json.py` |
 
 Upload secrets from the files without copying them to the clipboard, for example:
 
 ```
 base64 -i DeveloperID.p12 | gh secret set DEVELOPER_ID_P12_BASE64 --repo VoicrApp/voicr --env release
 gh secret set ASC_KEY_P8 --repo VoicrApp/voicr --env release < AuthKey_XXXXXXXXXX.p8
+gh secret set WEBSITE_REPO_TOKEN --repo VoicrApp/voicr --env release   # prompts for the token, input hidden
 ```
 
 **Renewals:** the Developer ID certificate expires five years after it was issued, and the website token expires on the date chosen when it was created. Replace the secret before either runs out.
