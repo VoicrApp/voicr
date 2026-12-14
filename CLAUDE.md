@@ -91,7 +91,7 @@ make release          # clean → dmg → notarize → staple → copy
 python3 scripts/check_translations.py  # Translation sources vs. code and catalog
 ```
 
-CI (`.github/workflows/tests.yml`) runs `check-project`, the translation check, package tests, app tests and an unsigned Release build on every PR. Releases: pushing a `v*` tag runs `.github/workflows/release.yml` (sign, notarize, draft GitHub release, update-feed PR on the website) — see `docs/RELEASING.md`. Release notes and the feed come from `CHANGELOG.md` via `scripts/release_notes.py` and `scripts/version_json.py`.
+CI (`.github/workflows/tests.yml`) runs `check-project`, the translation check, package tests, app tests and an unsigned Release build on every PR. Releases: pushing a `v*` tag runs `.github/workflows/release.yml` (sign, notarize, draft GitHub release, update-feed PR on [VoicrApp/website](https://github.com/VoicrApp/website)) — see `docs/RELEASING.md`. Release notes and the feed come from `CHANGELOG.md` via `scripts/release_notes.py` and `scripts/version_json.py`.
 
 ## Data Models (SwiftData)
 

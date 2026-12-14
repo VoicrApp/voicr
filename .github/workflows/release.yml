@@ -33,7 +33,7 @@ jobs:
     env:
       TEAM_ID: YPT64JT9Q4
       UPDATE_FEED_URL: https://voicr.pro/version.json
-      WEBSITE_REPO: sdkfuyr/voicr-desktop-website
+      WEBSITE_REPO: VoicrApp/website
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -238,7 +238,7 @@ jobs:
           git add public/version.json
           git -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-              commit -m "Voicr $VERSION update feed"
+              commit -s -m "Voicr $VERSION update feed"
           git push origin "$BRANCH"
           gh pr create --repo "$WEBSITE_REPO" --head "$BRANCH" \
             --title "Voicr $VERSION update feed" \
