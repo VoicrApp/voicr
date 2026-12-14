@@ -4,6 +4,8 @@ All notable changes to Voicr Desktop for macOS are listed here. The format follo
 
 ## Unreleased
 
+## 3.2.2 — 2026-12-14
+
 ### Added
 - Voicr is open source under the MIT License.
 - Settings → About links to the source code and lists the open-source licenses of the components Voicr includes.
