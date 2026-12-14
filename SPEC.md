@@ -218,6 +218,8 @@ When Ollama has no models, the pane suggests `ollama pull qwen3.5` (9B by defaul
 ### Selection rules
 
 - **Verify before promoting.** A vendor becomes the live engine only after its connection test passes, so a bad key can never silently degrade the next dictation to raw text.
+- **A saved key is not a live engine.** Cloud fields save as they are typed, and the picker marks a vendor ✓ once its fields are complete, but only a passing **Test & Use** switches engines. If the user edits the fields of the cloud vendor on screen in the AI Engine sheet and presses **Done** while that vendor isn't live, the sheet asks **Start using \<vendor\>?** (**Test & Use** / **Later**). A passing test promotes the vendor and closes the sheet; a failing one keeps the sheet open with the reason beside the pane's button. It doesn't ask while a test is already running, for a vendor that was only viewed, or for incomplete fields (`AIEngineSheet.vendorAwaitingActivation`).
+- **Test results name the cause.** 401/403 and key-related 400s → invalid credentials; 404 → model unavailable; **402, and OpenAI's 429 with `insufficient_quota`** → no credit ("check its billing settings", never retried, because no retry can succeed); any other 429 → rate limited (retried). Every test outcome is logged at `notice` level under the `ai` category with the vendor's raw value and the result, so it survives in `log show`. Credentials never reach the log: responses that can echo a key map to invalid credentials, which carries no provider text.
 - **Apple Intelligence availability is a runtime check, not an OS check.** It can be unavailable on macOS 26 (turned off, ineligible Mac, model still preparing); each reason has its own message and, where applicable, an "Open System Settings" button. It is re-checked when the app activates.
 - **Ollama is probed, not assumed** — the pane distinguishes not-running, running-with-no-models, and running-with-models, and offers an action for each.
 
@@ -418,7 +420,7 @@ Sections in order: General · Transcription · AI Engine · Privacy · Dictation
 
 - **General**: Launch at login · Show in Dock (default on; off switches to the `.accessory` activation policy — no Dock icon, not in Command-Tab, the window opens from the menu bar icon; applied immediately and at launch in `applicationWillFinishLaunching`) · Mute audio while recording · Enable snippets
 - **Transcription**: engine picker · per-model Download / Use / Delete with sizes and on-disk state · total disk usage. Translation and model retention have no settings; both follow the active engine/model automatically
-- **AI Engine**: status row naming the live engine and what it means for the user's text, plus **Change**, which opens a tabbed sheet (On-Device / Cloud / Ollama)
+- **AI Engine**: status row naming the live engine and what it means for the user's text, plus **Change**, which opens a tabbed sheet (On-Device / Cloud / Ollama). **Done** asks before closing on a cloud key that was typed but never tested (see AI Engines → Selection rules)
 - **Privacy**: a readout of what leaves the Mac *for the current configuration* — audio, transcribed text, model downloads, update check (shown only in builds that check for updates). The headline claims "nothing you dictate leaves this Mac" only when the configured AI engine is local, and names the provider when it isn't
 - **Dictation Mode**: Skip polishing for default
 - **Default Prompt**: fallback prompt when no rule matches; disabled with a "needs an AI engine" banner when none is configured
@@ -654,9 +656,9 @@ On first launch, the app detects the system language via `Locale.preferredLangua
 
 | Suite | Count |
 |-------|-------|
-| App (`VoicrDesktopTests`, XCTest) | 43 files |
-| `VoicrTranscription` (swift-testing) | 68 tests |
-| `VoicrIntelligence` (swift-testing) | 49 tests |
+| App (`VoicrDesktopTests`, XCTest) | 45 files |
+| `VoicrTranscription` (swift-testing) | 85 tests |
+| `VoicrIntelligence` (swift-testing) | 53 tests |
 
 ```
 make test           # app suite via xcodebuild

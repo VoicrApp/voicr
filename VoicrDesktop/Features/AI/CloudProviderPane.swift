@@ -10,6 +10,10 @@ struct CloudProviderPane: View {
     @Binding var vendor: LLMVendor
     @Binding var testResult: ConnectionTest?
     @Binding var isTesting: Bool
+    /// Told which vendor's fields the user changed. A field saves as it's typed,
+    /// but the engine switches only on a passing test, so a host that can be
+    /// closed needs to know a new key may be sitting there unused.
+    var onEdit: (LLMVendor) -> Void = { _ in }
 
     @ObservedObject private var aiSettings = AISettings.shared
     @ObservedObject private var aiEngine = AIEngine.shared
@@ -114,6 +118,7 @@ struct CloudProviderPane: View {
                 set: { newValue in
                     values[field.id] = newValue
                     aiSettings.setValue(newValue, for: field, vendor: vendor)
+                    onEdit(vendor)
                 }
             )
 

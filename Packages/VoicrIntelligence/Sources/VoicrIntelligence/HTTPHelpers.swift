@@ -66,8 +66,9 @@ func sendGeneration(_ request: URLRequest) async throws -> (Int, Data) {
 func mapGenerationStatus(_ status: Int, body: Data) -> LLMGenerationError {
     switch status {
     case 401, 403: return .invalidCredentials
+    case 402: return .insufficientCredit
     case 404: return .modelUnavailable
-    case 429: return .rateLimited
+    case 429: return isOutOfCredit(body) ? .insufficientCredit : .rateLimited
     case 400:
         let message = extractErrorMessage(body)
         if let lowered = message?.lowercased(),
@@ -90,10 +91,12 @@ func mapProbeStatus(_ status: Int, body: Data) -> ConnectionTest {
         return .ok
     case 401, 403:
         return .invalidCredentials
+    case 402:
+        return .insufficientCredit
     case 404:
         return .modelUnavailable
     case 429:
-        return .rateLimited
+        return isOutOfCredit(body) ? .insufficientCredit : .rateLimited
     case 400:
         let message = extractErrorMessage(body)
         if let lowered = message?.lowercased(),
@@ -105,6 +108,19 @@ func mapProbeStatus(_ status: Int, body: Data) -> ConnectionTest {
     default:
         return .providerError(extractErrorMessage(body) ?? "HTTP \(status)")
     }
+}
+
+/// Whether a 429 is a billing problem rather than rate limiting.
+///
+/// OpenAI answers a key whose account has no credit (a brand-new account with
+/// no billing set up included) with 429 and `insufficient_quota`. Reported as
+/// rate limiting it reads "try again shortly", which never works — and it kept
+/// the old engine live with no hint why.
+func isOutOfCredit(_ data: Data) -> Bool {
+    guard let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+          let error = object["error"] as? [String: Any]
+    else { return false }
+    return [error["code"], error["type"]].contains { ($0 as? String) == "insufficient_quota" }
 }
 
 /// Pulls a human-readable message out of the common provider error shapes.

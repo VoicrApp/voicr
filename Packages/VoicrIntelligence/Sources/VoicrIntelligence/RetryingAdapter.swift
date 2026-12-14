@@ -7,8 +7,8 @@ import Foundation
 ///
 /// Retries `.rateLimited` (429), `.network`, and `.providerError` (5xx and
 /// other transient server errors). Does **not** retry deterministic failures —
-/// `.invalidCredentials`, `.modelUnavailable`, `.misconfigured`, `.empty` —
-/// where another attempt can't help.
+/// `.invalidCredentials`, `.insufficientCredit`, `.modelUnavailable`,
+/// `.misconfigured`, `.empty` — where another attempt can't help.
 ///
 /// It also records the last failure so a caller whose generator swallows errors
 /// into a fallback (the summary generators do, by design) can still tell a real
@@ -72,7 +72,7 @@ public actor RetryingAdapter: LLMAdapter {
         switch error {
         case .rateLimited, .network, .providerError:
             return true
-        case .invalidCredentials, .modelUnavailable, .misconfigured, .empty:
+        case .invalidCredentials, .insufficientCredit, .modelUnavailable, .misconfigured, .empty:
             return false
         }
     }
