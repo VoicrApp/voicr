@@ -1,0 +1,157 @@
+/* English Localizations for Voicr Desktop */
+
+/* Menu Bar */
+"record_now" = "Record Now";
+"stop_recording" = "Stop Recording";
+"quit_voicr" = "Quit Voicr";
+
+/* Status */
+"status_ready" = "Ready";
+"status_recording" = "Recording...";
+"status_processing" = "Processing...";
+"status_error" = "Error";
+"setup_required" = "Setup Required";
+"hold_fn_to_start" = "Hold fn key to start recording";
+
+/* Sidebar */
+"record" = "Record";
+"library" = "Library";
+"history" = "History";
+"notes" = "Notes";
+"rules" = "Rules";
+"settings" = "Settings";
+
+/* Quick Record */
+"click_to_record" = "Click to record";
+"click_to_stop" = "Click to stop";
+"active_app" = "Active app:";
+"rule_applied" = "Rule applied:";
+"using_default_prompt" = "Using default prompt";
+"tips" = "Tips";
+"tip_fn_key" = "Hold fn key to record";
+"tip_option_r" = "Press ⌥R to toggle recording";
+
+/* Workflow */
+"hold_fn" = "Hold fn";
+"speak" = "Speak";
+"upgrade" = "Upgrade";
+
+/* Floating Results */
+"original" = "Original";
+"polished" = "Polished";
+"copy" = "Copy";
+"copy_and_close" = "Copy & Close";
+"note" = "Note";
+"share" = "Share";
+"edit" = "Edit";
+"done" = "Done";
+"repolish_with" = "Re-polish with:";
+"search_prompts" = "Search prompts...";
+"apply_prompt" = "Apply";
+
+/* History */
+"today" = "Today";
+"yesterday" = "Yesterday";
+"last_week" = "Last Week";
+"last_30_days" = "Last 30 Days";
+"older" = "Older";
+"select_recording" = "Select a recording";
+
+/* Notes */
+"new_note" = "New Note";
+"select_note" = "Select a note";
+"no_notes_description" = "Save polished text as notes for quick access";
+
+/* Rules */
+"select_rule" = "Select a rule";
+"no_rules" = "No Rules";
+"no_rules_description" = "Create rules to use custom prompts for specific apps";
+"suggested_rules" = "Suggested Rules";
+"suggestions" = "Suggestions";
+"add_rule" = "Add Rule";
+"app_rules" = "App Rules";
+"website_rules" = "Website Rules";
+"browse_suggestions" = "Browse Suggestions";
+"create_rule" = "Create Rule";
+"new_rule" = "New Rule";
+"edit_rule" = "Edit Rule";
+"app" = "App";
+"website" = "Website";
+"prompt" = "Prompt";
+"default_prompt" = "Default Prompt";
+"name" = "Name";
+"type" = "Type";
+"bundle_id" = "Bundle ID";
+"domain" = "Domain";
+"enabled" = "Enabled";
+"created" = "Created";
+"updated" = "Updated";
+"add" = "Add";
+
+/* Settings */
+"general" = "General";
+"appearance" = "Appearance";
+"recording" = "Recording";
+"about" = "About";
+"language" = "Language";
+"all_languages" = "All Languages...";
+
+/* Common */
+"save" = "Save";
+"cancel" = "Cancel";
+"delete" = "Delete";
+
+/* Permissions */
+"permissions" = "Permissions";
+"permissions_required" = "Permissions Required";
+"microphone" = "Microphone";
+"microphone_description" = "Required to capture your voice";
+"accessibility" = "Accessibility";
+"accessibility_description" = "Required to detect text fields and paste text";
+"granted" = "Granted";
+"not_granted" = "Not Granted";
+"request" = "Request";
+"open_settings" = "Open Settings";
+"enable" = "Enable";
+
+/* Settings - Recording */
+"activation_key" = "Activation Key";
+"activation_key_hint" = "Hold the fn key anywhere to start recording";
+"audio_feedback" = "Audio Feedback";
+
+/* Settings - General */
+"launch_at_login" = "Launch at Login";
+"reset_to_default" = "Reset to Default";
+
+/* Settings - Appearance */
+"theme" = "Theme";
+"results_window_position" = "Results Window Position";
+"center" = "Center";
+"near_cursor" = "Near Cursor";
+"top_right" = "Top Right";
+"bottom_right" = "Bottom Right";
+
+/* Settings - Language */
+"search_languages" = "Search languages...";
+
+/* Settings - About */
+"privacy_policy" = "Privacy Policy";
+"terms_of_service" = "Terms of Service";
+
+/* Subscription */
+"subscription_title" = "Subscription";
+"no_active_subscription" = "No active subscription";
+"subscribe_to_use_voicr" = "Subscribe to use Voicr";
+"words_this_month" = "Words this month";
+"words_remaining" = "words remaining";
+"limit_reached" = "Limit reached";
+"renews_date %@" = "Renews %@";
+
+/* Statistics */
+"statistics" = "Statistics";
+"recordings" = "Recordings";
+"recent_activity" = "Recent Activity";
+
+/* Main Window */
+"status" = "Status";
+"open_voicr_desktop" = "Open Voicr Desktop";

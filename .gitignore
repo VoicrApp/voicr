@@ -1,0 +1,98 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.DocumentRevisions-V100
+.TemporaryItems
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Xcode
+build/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+*.xcodeproj/project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings
+xcuserdata/
+*.xcuserstate
+*.xcuserdatad/
+*.moved-aside
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+timeline.xctimeline
+
+# Swift Package Manager
+#
+# `Package.resolved` is deliberately NOT ignored: it pins WhisperKit and its
+# transitive dependencies to exact revisions. Without it, `from: "1.0.0"` lets a
+# fresh clone (or CI) resolve a different version than the one that was tested —
+# for a transcription engine that ships Core ML models, that is not a difference
+# we want to discover at runtime.
+.build/
+.swiftpm/
+*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/configuration/
+
+# Archives & Exports
+*.xcarchive
+*.app
+*.app.dSYM
+
+# Signing & Secrets
+*.p12
+*.mobileprovision
+*.provisionprofile
+*.certSigningRequest
+*.cer
+*.p8
+.env
+.env.*
+!.env.example
+secrets.plist
+
+# Logs & Crashes
+*.log
+crash.log
+*.crash
+
+# Editors / IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.netrwhist
+
+# Node (for tooling/scripts)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build output
+dist/
+out/
+
+# Coverage output
+*.profraw
+
+# Claude Code: personal settings and notes (shared project guidance is CLAUDE.md)
+.claude/settings.local.json
+CLAUDE.local.md

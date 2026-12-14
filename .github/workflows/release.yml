@@ -1,0 +1,253 @@
+name: Release
+
+# Push a tag to build, sign, notarize and draft a GitHub release:
+#   v3.3.0      a release. CHANGELOG.md must have a "## 3.3.0" section.
+#   v3.3.0-rc1  a test run: a draft pre-release, notes from "Unreleased",
+#               no website pull request.
+# The job runs in the protected "release" environment: it waits for a
+# maintainer's approval, and only that environment holds the signing secrets.
+# Publishing the draft stays a human step. See docs/RELEASING.md.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build, sign, notarize
+    runs-on: macos-26
+    timeout-minutes: 90
+    environment: release
+    permissions:
+      contents: write # create the draft release
+    defaults:
+      run:
+        shell: bash # bash -eo pipefail
+    env:
+      TEAM_ID: YPT64JT9Q4
+      UPDATE_FEED_URL: https://voicr.pro/version.json
+      WEBSITE_REPO: sdkfuyr/voicr-desktop-website
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(sed -n 's/^ *MARKETING_VERSION: "\(.*\)"$/\1/p' project.yml)
+          BUILD=$(sed -n 's/^ *CURRENT_PROJECT_VERSION: "\(.*\)"$/\1/p' project.yml)
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          if [ "${TAG_VERSION%%-*}" != "$VERSION" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match MARKETING_VERSION $VERSION in project.yml"
+            exit 1
+          fi
+          STATUS=$(gh api "repos/$GITHUB_REPOSITORY/compare/master...$GITHUB_SHA" --jq .status)
+          if [ "$STATUS" != "identical" ] && [ "$STATUS" != "behind" ]; then
+            echo "::error::$GITHUB_REF_NAME points at a commit that isn't on master ($STATUS)"
+            exit 1
+          fi
+          if [ "$TAG_VERSION" = "$VERSION" ]; then PRERELEASE=false; else PRERELEASE=true; fi
+          {
+            echo "VERSION=$VERSION"
+            echo "BUILD=$BUILD"
+            echo "TAG_VERSION=$TAG_VERSION"
+            echo "PRERELEASE=$PRERELEASE"
+            echo "DMG_NAME=voicr_${TAG_VERSION//./_}.dmg"
+            echo "KEYCHAIN_PATH=$RUNNER_TEMP/signing.keychain-db"
+          } >> "$GITHUB_ENV"
+          echo "Releasing $GITHUB_REF_NAME: version $VERSION, build $BUILD, pre-release $PRERELEASE"
+
+      - name: Release notes
+        run: |
+          if [ "$PRERELEASE" = true ]; then
+            python3 scripts/release_notes.py "$VERSION" --allow-unreleased > "$RUNNER_TEMP/notes.md"
+          else
+            python3 scripts/release_notes.py "$VERSION" > "$RUNNER_TEMP/notes.md"
+          fi
+          cat "$RUNNER_TEMP/notes.md"
+
+      - name: Install tools
+        run: brew install xcodegen create-dmg
+
+      - name: Verify generated Xcode project
+        run: make check-project
+
+      - name: Import the signing certificate
+        env:
+          P12_BASE64: ${{ secrets.DEVELOPER_ID_P12_BASE64 }}
+          P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+        run: |
+          CERT="$RUNNER_TEMP/DeveloperID.p12"
+          (umask 077; printf '%s' "$P12_BASE64" | base64 --decode > "$CERT")
+          curl -fsSL -o "$RUNNER_TEMP/DeveloperIDG2CA.cer" https://www.apple.com/certificateauthority/DeveloperIDG2CA.cer
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security import "$CERT" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security import "$RUNNER_TEMP/DeveloperIDG2CA.cer" -k "$KEYCHAIN_PATH" || true
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH" > /dev/null
+          security list-keychains -d user -s "$KEYCHAIN_PATH"
+          rm -f "$CERT"
+          IDENTITIES=$(security find-identity -v -p codesigning "$KEYCHAIN_PATH")
+          if [[ "$IDENTITIES" != *"Developer ID Application: "*"($TEAM_ID)"* ]]; then
+            echo "::error::The certificate isn't a Developer ID Application identity for team $TEAM_ID"
+            exit 1
+          fi
+
+      - name: Archive and export with Developer ID
+        run: |
+          xcodebuild archive \
+            -scheme VoicrDesktop \
+            -configuration Release \
+            -destination 'generic/platform=macOS' \
+            -archivePath build/VoicrDesktop.xcarchive \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+            DEVELOPMENT_TEAM="$TEAM_ID" \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="Developer ID Application" \
+            OTHER_CODE_SIGN_FLAGS="--keychain $KEYCHAIN_PATH" \
+            VOICR_UPDATE_FEED_URL="$UPDATE_FEED_URL" \
+            | xcpretty
+          /usr/libexec/PlistBuddy \
+            -c "Add :method string developer-id" \
+            -c "Add :signingStyle string manual" \
+            -c "Add :signingCertificate string Developer ID Application" \
+            -c "Add :teamID string $TEAM_ID" \
+            "$RUNNER_TEMP/ExportOptions.plist"
+          xcodebuild -exportArchive \
+            -archivePath build/VoicrDesktop.xcarchive \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath build
+
+      - name: Verify the app
+        run: |
+          APP="build/Voicr Desktop.app"
+          PLIST="$APP/Contents/Info.plist"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          SIGNATURE=$(codesign -dv --verbose=4 "$APP" 2>&1)
+          printf '%s\n' "$SIGNATURE" | grep -E '^(Authority|TeamIdentifier|Timestamp|CodeDirectory)' || true
+          fail() { echo "::error::$1"; exit 1; }
+          [[ "$SIGNATURE" == *"Authority=Developer ID Application"* ]] || fail "Not signed with Developer ID"
+          [[ "$SIGNATURE" == *"(runtime)"* ]] || fail "Hardened Runtime is off"
+          [[ "$SIGNATURE" == *"Timestamp="* ]] || fail "No secure timestamp"
+          [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$PLIST")" = "$VERSION" ] || fail "Wrong CFBundleShortVersionString"
+          [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$PLIST")" = "$BUILD" ] || fail "Wrong CFBundleVersion"
+          [ "$(/usr/libexec/PlistBuddy -c 'Print :VoicrUpdateFeedURL' "$PLIST")" = "$UPDATE_FEED_URL" ] || fail "Official build without the update feed"
+          [ -f "$APP/Contents/Resources/THIRD_PARTY_NOTICES.md" ] || fail "THIRD_PARTY_NOTICES.md is missing from the app"
+
+      - name: Build and sign the DMG
+        run: |
+          # create-dmg lays out the window through Finder scripting, which is
+          # occasionally flaky on CI runners; retry before giving up.
+          for attempt in 1 2 3; do
+            ./scripts/create-dmg.sh && break
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            echo "create-dmg failed (attempt $attempt); retrying"
+            sleep 15
+          done
+          codesign --sign "Developer ID Application" --timestamp --keychain "$KEYCHAIN_PATH" build/VoicrDesktop.dmg
+
+      - name: Notarize and staple
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          KEY="$RUNNER_TEMP/AuthKey.p8"
+          (umask 077; printf '%s\n' "$ASC_KEY_P8" > "$KEY")
+          AUTH=(--key "$KEY" --key-id "$ASC_KEY_ID" --issuer "$ASC_ISSUER_ID")
+          xcrun notarytool submit build/VoicrDesktop.dmg "${AUTH[@]}" \
+            --wait --timeout 1h --output-format json > "$RUNNER_TEMP/notary.json" || true
+          cat "$RUNNER_TEMP/notary.json"
+          field() { python3 -c 'import json, sys; print(json.load(open(sys.argv[1])).get(sys.argv[2], ""))' "$RUNNER_TEMP/notary.json" "$1" 2>/dev/null || true; }
+          STATUS=$(field status)
+          if [ "$STATUS" != "Accepted" ]; then
+            ID=$(field id)
+            if [ -n "$ID" ]; then xcrun notarytool log "$ID" "${AUTH[@]}" || true; fi
+            rm -f "$KEY"
+            echo "::error::Notarization status: ${STATUS:-no response}"
+            exit 1
+          fi
+          rm -f "$KEY"
+          xcrun stapler staple build/VoicrDesktop.dmg
+          xcrun stapler validate build/VoicrDesktop.dmg
+
+      - name: Gatekeeper check
+        run: |
+          spctl -a -t open --context context:primary-signature -vv build/VoicrDesktop.dmg
+          MOUNT="$RUNNER_TEMP/dmg"
+          hdiutil attach build/VoicrDesktop.dmg -nobrowse -readonly -mountpoint "$MOUNT" -quiet
+          spctl -a -t exec -vv "$MOUNT/Voicr Desktop.app"
+          hdiutil detach "$MOUNT" -quiet
+
+      - name: Name the DMG and write checksums
+        run: |
+          mkdir -p build/release
+          cp build/VoicrDesktop.dmg "build/release/$DMG_NAME"
+          cd build/release
+          shasum -a 256 "$DMG_NAME" > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Draft the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          FLAGS=(--draft --verify-tag --title "Voicr $TAG_VERSION" --notes-file "$RUNNER_TEMP/notes.md")
+          if [ "$PRERELEASE" = true ]; then FLAGS+=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" "build/release/$DMG_NAME" build/release/SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" "${FLAGS[@]}"
+          {
+            echo "### Draft release ready: $GITHUB_REF_NAME"
+            echo
+            echo "Download the DMG from the draft, check it on a clean Mac, then publish it."
+            echo
+            echo '```'
+            cat build/release/SHA256SUMS
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open the update-feed pull request on the website
+        if: env.PRERELEASE == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.WEBSITE_REPO_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::No WEBSITE_REPO_TOKEN secret. Update public/version.json on the website by hand (scripts/version_json.py)."
+            exit 0
+          fi
+          URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/$DMG_NAME"
+          gh auth setup-git
+          git clone --depth 1 "https://github.com/$WEBSITE_REPO.git" "$RUNNER_TEMP/website"
+          python3 scripts/version_json.py --version "$VERSION" --build "$BUILD" \
+            --download-url "$URL" --notes "$RUNNER_TEMP/notes.md" \
+            --output "$RUNNER_TEMP/website/public/version.json"
+          cd "$RUNNER_TEMP/website"
+          BRANCH="voicr-$VERSION"
+          git checkout -b "$BRANCH"
+          git add public/version.json
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Voicr $VERSION update feed"
+          git push origin "$BRANCH"
+          gh pr create --repo "$WEBSITE_REPO" --head "$BRANCH" \
+            --title "Voicr $VERSION update feed" \
+            --body "Points the in-app update check at Voicr $VERSION (build $BUILD).
+
+          **Merge only after the GitHub release $GITHUB_REF_NAME is published.** Until then the download URL returns 404: $URL"
+
+      - name: Remove the signing keychain
+        if: always()
+        run: |
+          if [ -n "${KEYCHAIN_PATH:-}" ]; then security delete-keychain "$KEYCHAIN_PATH" 2>/dev/null || true; fi
+          rm -f "$RUNNER_TEMP/AuthKey.p8" "$RUNNER_TEMP/DeveloperID.p12"

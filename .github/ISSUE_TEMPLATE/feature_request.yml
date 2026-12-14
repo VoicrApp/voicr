@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest an improvement or a new feature.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the situation and what gets in your way, rather than the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered
+  - type: checkboxes
+    id: ground-rules
+    attributes:
+      label: Ground rules
+      description: Voicr runs entirely on the user's Mac. See CONTRIBUTING.md.
+      options:
+        - label: This doesn't need a Voicr server, an account, or telemetry.
+          required: true

@@ -1,0 +1,71 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+
+# CI needs no secrets and no write access, so pull requests from forks are safe
+# to run. Never switch this to pull_request_target.
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  translations:
+    name: Translations
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check translation sources, code usage and catalog
+        run: python3 scripts/check_translations.py
+
+  tests:
+    name: Tests
+    runs-on: macos-26
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Verify generated Xcode project
+        run: make check-project
+
+      - name: Resolve packages
+        run: xcodebuild -resolvePackageDependencies -scheme VoicrDesktopTests
+
+      - name: Run package tests
+        run: make test-packages
+
+      - name: Run app tests
+        run: |
+          xcodebuild test \
+            -scheme VoicrDesktopTests \
+            -configuration Debug \
+            -destination 'platform=macOS' \
+            -resultBundlePath ../TestResults.xcresult \
+            | xcpretty --color && exit "${PIPESTATUS[0]}"
+
+      # Catches Release-only breakage (#if DEBUG branches, optimizer issues).
+      # Unsigned and without an update feed, exactly like a contributor's build.
+      - name: Build Release (unsigned)
+        run: |
+          xcodebuild build \
+            -scheme VoicrDesktop \
+            -configuration Release \
+            -destination 'generic/platform=macOS' \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            | xcpretty --color && exit "${PIPESTATUS[0]}"

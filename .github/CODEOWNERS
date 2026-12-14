@@ -1,0 +1,5 @@
+# Maintainer review for everything; required for CI and release configuration.
+*                   @sdkfuyr
+/.github/           @sdkfuyr
+/Makefile           @sdkfuyr
+/ExportOptions.plist @sdkfuyr

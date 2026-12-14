@@ -1,0 +1,85 @@
+name: Bug report
+description: Something in Voicr doesn't work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please don't paste dictated text, API keys or anything private. Security issues go through [private reporting](https://github.com/VoicrApp/voicr/security/advisories/new), not here.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Notes
+        2. Hold FN and speak for 10 seconds
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: voicr-version
+    attributes:
+      label: Voicr version
+      description: Settings → About → Version.
+      placeholder: "3.2.1 (16)"
+    validations:
+      required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: Where did you get Voicr?
+      options:
+        - Official download (GitHub Releases or voicr.pro)
+        - Built from source
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac model
+      placeholder: "macOS 26.2, MacBook Air M2"
+    validations:
+      required: true
+  - type: dropdown
+    id: transcription
+    attributes:
+      label: Transcription engine
+      options:
+        - Whisper Small (English)
+        - Whisper Medium (English)
+        - Whisper Small (multilingual)
+        - Whisper Large Turbo
+        - Apple Speech
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: ai-engine
+    attributes:
+      label: AI engine
+      options:
+        - None
+        - Apple Intelligence
+        - Ollama
+        - Cloud provider (name it below)
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: details
+    attributes:
+      label: Cloud provider or Ollama model, dictation language, app you dictated into
+      placeholder: "OpenAI, English → Slack"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Optional. In Console.app, filter by subsystem `pro.voicr.desktop`, reproduce the bug, and paste the relevant lines. Remove any private text first.
+      render: shell

@@ -1,0 +1,80 @@
+name: VoicrDesktop
+options:
+  minimumXcodeGenVersion: "2.44.1"
+  bundleIdPrefix: com.voicr-desktop
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "15.0"
+
+settings:
+  base:
+    MARKETING_VERSION: "3.2.1"
+    CURRENT_PROJECT_VERSION: "16"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    # Apple Silicon only from 3.0 on. Local transcription needs the Neural
+    # Engine to be fast enough for hold-to-dictate, and Apple Intelligence is
+    # Apple-Silicon-only regardless.
+    ARCHS: arm64
+
+packages:
+  VoicrCore:
+    path: Packages/VoicrCore
+  VoicrTranscription:
+    path: Packages/VoicrTranscription
+  VoicrIntelligence:
+    path: Packages/VoicrIntelligence
+
+targets:
+  VoicrDesktop:
+    type: application
+    platform: macOS
+    sources:
+      - path: VoicrDesktop
+        excludes:
+          - "**/.DS_Store"
+          - "**/en.lproj/Localizable.strings"
+      # Shipped inside the app: MIT and Apache-2.0 require the notices to travel
+      # with the binary. Shown in Settings → About → Open-source licenses.
+      - path: THIRD_PARTY_NOTICES.md
+        buildPhase: resources
+    dependencies:
+      - package: VoicrCore
+      - package: VoicrTranscription
+      - package: VoicrIntelligence
+    settings:
+      base:
+        PRODUCT_NAME: "Voicr Desktop"
+        PRODUCT_BUNDLE_IDENTIFIER: com.voicr-desktop.app
+        INFOPLIST_FILE: VoicrDesktop/Info.plist
+        # Pin the accent to Apple system blue (#007AFF light / #0A84FF dark) so the
+        # app matches the design. Without this, `Color.accentColor` follows whatever
+        # accent the user picked in System Settings — which is more "native" but
+        # means the UI can render pink or graphite and no longer match the spec.
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_ENTITLEMENTS: VoicrDesktop/VoicrDesktop.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        LD_RUNPATH_SEARCH_PATHS:
+          - "@executable_path/../Frameworks"
+        COMBINE_HIDPI_IMAGES: YES
+        # Update feed for the in-app update check. Empty on purpose: Debug and
+        # source builds never check for updates. Official release builds set it
+        # (`make dmg` for the official team; the release workflow), so forks and
+        # self-built copies don't point their users at our DMG.
+        VOICR_UPDATE_FEED_URL: ""
+
+  VoicrDesktopTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: VoicrDesktopTests
+        excludes:
+          - "**/.DS_Store"
+    dependencies:
+      - target: VoicrDesktop
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.voicr-desktop.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Voicr Desktop.app/Contents/MacOS/Voicr Desktop"
+        BUNDLE_LOADER: "$(TEST_HOST)"
