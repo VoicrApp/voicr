@@ -23,7 +23,7 @@ Packages/
   VoicrCore/           — VoicrLog, SystemProfile (RAM/OS/locale), EngineError
   VoicrTranscription/  — Whisper + Apple Speech transcribers, WhisperModelManager,
                          TranscriptionEngineRouter, TranscriptionRuntime, language policy (85 tests)
-  VoicrIntelligence/   — LLMVendor/Provider/Adapter, 19 adapters, OllamaService, SigV4 (49 tests)
+  VoicrIntelligence/   — LLMVendor/Provider/Adapter, 19 adapters, OllamaService, SigV4 (53 tests)
 VoicrDesktop/
   App/             — Entry point (VoicrDesktopApp.swift), AppDelegate, AppState, RootView
   Core/

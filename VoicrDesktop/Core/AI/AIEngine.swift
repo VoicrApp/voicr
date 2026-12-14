@@ -115,6 +115,11 @@ final class AIEngine: ObservableObject {
 
     /// Tests a vendor that isn't the active one yet — the promote-on-success flow
     /// in onboarding and Settings ("Test & Use").
+    ///
+    /// Every outcome is logged at `notice`, which the unified log keeps on disk.
+    /// A failed test is the only thing standing between a saved key and the
+    /// engine switching, so "I added my key and nothing changed" must be
+    /// answerable from `log show` after the fact.
     func testConnection(vendor: LLMVendor) async -> ConnectionTest {
         let settings = AISettings.shared
         guard let candidate = vendor.provider(
@@ -125,11 +130,27 @@ final class AIEngine: ObservableObject {
             // all, so "fill in the fields" would be nonsense there — the real reason
             // is that Apple Intelligence is off, ineligible, or still preparing.
             if vendor == .appleIntelligence, let reason = AppleIntelligenceAdapter.unavailability() {
+                Self.logTest(vendor, outcome: "unavailable(\(reason))")
                 return .providerError(AppleIntelligenceCopy.message(for: reason))
             }
+            // A cloud vendor lands here when its stored fields are blank — including
+            // a key the Keychain didn't keep, while the field on screen still shows it.
+            Self.logTest(vendor, outcome: "incompleteConfiguration")
             return .providerError(String(localized: "ai_missing_configuration"))
         }
-        return await candidate.adapter.testConnection()
+        let result = await candidate.adapter.testConnection()
+        Self.logTest(vendor, outcome: String(describing: result))
+        return result
+    }
+
+    /// Vendor and outcome only. Credentials never reach a `ConnectionTest`: the
+    /// responses that can echo a key (401/403, key-related 400s) map to
+    /// `.invalidCredentials`, which carries no provider text.
+    private static func logTest(_ vendor: LLMVendor, outcome: String) {
+        Log.ai.notice("""
+            AI test: vendor=\(vendor.rawValue, privacy: .public) \
+            result=\(outcome, privacy: .public)
+            """)
     }
 
     // MARK: - Prompting
@@ -174,6 +195,8 @@ final class AIEngine: ObservableObject {
             return .requestFailed(String(localized: "ai_model_unavailable"))
         case .rateLimited:
             return .requestFailed(String(localized: "ai_rate_limited"))
+        case .insufficientCredit:
+            return .requestFailed(String(localized: "ai_insufficient_credit"))
         case .network(let message), .providerError(let message):
             // Apple Intelligence surfaces guardrail refusals as provider errors.
             return message.lowercased().contains("declined") ? .refused : .requestFailed(message)

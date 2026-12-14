@@ -3985,6 +3985,172 @@
         }
       }
     },
+    "ai_insufficient_credit": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Váš účet u poskytovatele nemá kredit. Zkontrolujte nastavení fakturace."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din konto hos udbyderen har ingen kredit. Tjek betalingsindstillingerne."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihr Konto beim Anbieter hat kein Guthaben. Prüfen Sie die Abrechnungseinstellungen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο λογαριασμός σας στον πάροχο δεν έχει υπόλοιπο. Ελέγξτε τις ρυθμίσεις χρέωσης."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your provider account has no credit. Check its billing settings."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu cuenta del proveedor no tiene saldo. Revisa la configuración de facturación."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Palveluntarjoajan tililläsi ei ole saldoa. Tarkista laskutusasetukset."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre compte chez le fournisseur n'a plus de crédit. Vérifiez vos paramètres de facturation."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחשבון שלך אצל הספק אין יתרה. יש לבדוק את הגדרות החיוב."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रदाता के पास आपके खाते में कोई क्रेडिट नहीं है। बिलिंग सेटिंग जाँचें।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A szolgáltatói fiókodban nincs kredit. Ellenőrizd a számlázási beállításokat."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akun penyedia Anda tidak memiliki kredit. Periksa pengaturan penagihan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo account presso il provider non ha credito. Controlla le impostazioni di fatturazione."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロバイダのアカウントにクレジットがありません。請求設定を確認してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "공급자 계정에 크레딧이 없습니다. 결제 설정을 확인하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je account bij de provider heeft geen tegoed. Controleer de factuurinstellingen."
+          }
+        },
+        "no": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontoen din hos leverandøren har ingen kreditt. Sjekk faktureringsinnstillingene."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoje konto u dostawcy nie ma środków. Sprawdź ustawienia rozliczeń."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua conta no provedor está sem créditos. Verifique as configurações de cobrança."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contul tău la furnizor nu are credit. Verifică setările de facturare."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На вашем счёте у провайдера нет средств. Проверьте настройки оплаты."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ditt konto hos leverantören saknar kredit. Kontrollera faktureringsinställningarna."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บัญชีผู้ให้บริการของคุณไม่มีเครดิต ตรวจสอบการตั้งค่าการเรียกเก็บเงิน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağlayıcı hesabınızda kredi yok. Faturalandırma ayarlarını kontrol edin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На вашому рахунку в постачальника немає коштів. Перевірте налаштування оплати."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tài khoản nhà cung cấp của bạn đã hết tín dụng. Hãy kiểm tra cài đặt thanh toán."
+          }
+        },
+        "zh": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的提供商账户余额不足。请检查账单设置。"
+          }
+        }
+      }
+    },
     "ai_invalid_credentials": {
       "localizations": {
         "cs": {
@@ -12447,6 +12613,338 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在测试…"
+          }
+        }
+      }
+    },
+    "ai_unused_key_message": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klíč je uložen, ale Voicr přepne AI modul až po úspěšném testu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din nøgle er gemt, men Voicr skifter først AI-motor efter en vellykket test."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihr Schlüssel ist gespeichert, aber Voicr wechselt die KI-Engine erst nach einem erfolgreichen Test."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το κλειδί σας αποθηκεύτηκε, αλλά το Voicr αλλάζει μηχανή AI μόνο μετά από επιτυχή δοκιμή."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your key is saved, but Voicr only switches engines after a successful test."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu clave está guardada, pero Voicr solo cambia de motor de IA tras una prueba correcta."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avaimesi on tallennettu, mutta Voicr vaihtaa tekoälymoottoria vasta onnistuneen testin jälkeen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre clé est enregistrée, mais Voicr ne change de moteur d'IA qu'après un test réussi."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המפתח נשמר, אבל Voicr מחליף מנוע AI רק אחרי בדיקה מוצלחת."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी कुंजी सहेज ली गई है, लेकिन Voicr सफल परीक्षण के बाद ही AI इंजन बदलता है।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A kulcs el van mentve, de a Voicr csak sikeres teszt után vált AI-motort."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunci Anda sudah disimpan, tetapi Voicr hanya beralih mesin AI setelah pengujian berhasil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La chiave è salvata, ma Voicr cambia motore IA solo dopo un test riuscito."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キーは保存されましたが、Voicrはテストに成功するまでAIエンジンを切り替えません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "키는 저장되었지만, Voicr는 테스트에 성공한 후에만 AI 엔진을 전환합니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je sleutel is opgeslagen, maar Voicr wisselt pas van AI-engine na een geslaagde test."
+          }
+        },
+        "no": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nøkkelen er lagret, men Voicr bytter AI-motor først etter en vellykket test."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klucz został zapisany, ale Voicr zmienia silnik AI dopiero po udanym teście."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua chave foi salva, mas o Voicr só troca de mecanismo de IA após um teste bem-sucedido."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheia este salvată, dar Voicr schimbă motorul AI doar după un test reușit."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ключ сохранён, но Voicr переключает ИИ-движок только после успешной проверки."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din nyckel är sparad, men Voicr byter AI-motor först efter ett lyckat test."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกคีย์ของคุณแล้ว แต่ Voicr จะเปลี่ยนเอนจิน AI หลังจากทดสอบสำเร็จเท่านั้น"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anahtarınız kaydedildi ancak Voicr, AI motorunu yalnızca başarılı bir testten sonra değiştirir."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ключ збережено, але Voicr змінює рушій ШІ лише після успішної перевірки."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khóa của bạn đã được lưu, nhưng Voicr chỉ chuyển công cụ AI sau khi kiểm tra thành công."
+          }
+        },
+        "zh": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的密钥已保存，但 Voicr 只有在测试成功后才会切换 AI 引擎。"
+          }
+        }
+      }
+    },
+    "ai_unused_key_title %@": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Začít používat %@?"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Begynd at bruge %@?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ jetzt verwenden?"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έναρξη χρήσης του %@;"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start using %@?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Empezar a usar %@?"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otetaanko %@ käyttöön?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencer à utiliser %@ ?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להתחיל להשתמש ב-%@?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ का उपयोग शुरू करें?"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Használatba veszed ezt: %@?"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mulai gunakan %@?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniziare a usare %@?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@の使用を開始しますか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 사용을 시작할까요?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ gaan gebruiken?"
+          }
+        },
+        "no": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Begynne å bruke %@?"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zacząć używać %@?"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Começar a usar %@?"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Începi să folosești %@?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Начать использовать %@?"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Börja använda %@?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เริ่มใช้ %@?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kullanılmaya başlansın mı?"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Почати використовувати %@?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bắt đầu sử dụng %@?"
+          }
+        },
+        "zh": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始使用 %@？"
           }
         }
       }

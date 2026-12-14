@@ -130,7 +130,7 @@ VoicrDesktop/
     Feedback/      — Feedback sheet (email, or a GitHub issue)
   Resources/
     Localizable.xcstrings — String catalog, 27 UI languages
-VoicrDesktopTests/       — 44 XCTest files
+VoicrDesktopTests/       — 45 XCTest files
 translations/            — Translation sources, one JSON file per UI language
 scripts/                 — String catalog generator and checker, DMG script, release notes and update feed
 docs/adr/                — Architecture Decision Records
@@ -160,8 +160,8 @@ The only URLs the app knows are in `Core/Utils/AppLinks.swift`: the website, pri
 make test-all
 ```
 
-- App suite: 44 XCTest files, target `VoicrDesktopTests`. No UI tests.
-- `VoicrCore`: 7 tests, `VoicrTranscription`: 85 tests, `VoicrIntelligence`: 49 tests (swift-testing)
+- App suite: 45 XCTest files, target `VoicrDesktopTests`. No UI tests.
+- `VoicrCore`: 7 tests, `VoicrTranscription`: 85 tests, `VoicrIntelligence`: 53 tests (swift-testing)
 
 CI runs all of them, plus the translation check, `make check-project` and an unsigned Release build, on every pull request.
 

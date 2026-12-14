@@ -6,6 +6,7 @@ public enum ConnectionTest: Sendable, Equatable {
     case invalidCredentials
     case modelUnavailable
     case rateLimited            // 429 — the credentials are valid
+    case insufficientCredit     // 402, or OpenAI's 429 `insufficient_quota` — valid key, no credit
     case network(String)
     case providerError(String)
 }
@@ -17,6 +18,7 @@ public enum LLMGenerationError: Error, Sendable, Equatable {
     case invalidCredentials
     case modelUnavailable
     case rateLimited
+    case insufficientCredit     // the account can't pay for requests; retrying never helps
     case network(String)
     case providerError(String)
     case empty                  // 200 OK but the response body had no usable text

@@ -14,6 +14,8 @@ enum ConnectionTestCopy {
             String(localized: "ai_model_unavailable")
         case .rateLimited:
             String(localized: "ai_rate_limited")
+        case .insufficientCredit:
+            String(localized: "ai_insufficient_credit")
         case .network(let message), .providerError(let message):
             message
         }

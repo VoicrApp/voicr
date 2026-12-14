@@ -16,6 +16,7 @@
 		0C532B4D20344FC8C485967B /* CorrectionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDBD95A0438812DEFCCEDB8 /* CorrectionService.swift */; };
 		0D0936F1DDF73925276AF0F9 /* AppSettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 620DC1C14C204CA6975F981B /* AppSettingsTests.swift */; };
 		100985CB00D4D1DBC6CB6CCD /* PrivacySettingsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = B793F4257EC40D7A0105AB8F /* PrivacySettingsSection.swift */; };
+		17A644E090A1EA58818E847F /* AIEngineSheetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DC8E2FB2B7AE3E593F80AF5 /* AIEngineSheetTests.swift */; };
 		1B33BF0D7E13E7E45D679408 /* AISettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84E8F96947585E0F4A0A7E0A /* AISettings.swift */; };
 		1C910358CC02BBFB44E081A1 /* FilterHelpersTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D54C10A0FA73ED6258FD5BE /* FilterHelpersTests.swift */; };
 		1E95EEA36FBDF981E6F50D84 /* CloudProviderPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = 881866B8AA7ED5F2161241CF /* CloudProviderPane.swift */; };
@@ -204,6 +205,7 @@
 		493DBA70DA8EF99DB84B72B6 /* LanguageFilterHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageFilterHelper.swift; sourceTree = "<group>"; };
 		49ECBC539B0C3A937663C7F1 /* DockIconPreferenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockIconPreferenceTests.swift; sourceTree = "<group>"; };
 		4BEB63AB4D85E3A0C7E74336 /* HeroSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroSectionView.swift; sourceTree = "<group>"; };
+		4DC8E2FB2B7AE3E593F80AF5 /* AIEngineSheetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIEngineSheetTests.swift; sourceTree = "<group>"; };
 		4DE9B349926704E4CC720258 /* MainWindowTabTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindowTabTests.swift; sourceTree = "<group>"; };
 		50874E6E86972EA05AE90B02 /* CorrectionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CorrectionsView.swift; sourceTree = "<group>"; };
 		52A3BA2171AD59287E2D24F3 /* VoicrIntelligence */ = {isa = PBXFileReference; lastKnownFileType = folder; name = VoicrIntelligence; path = Packages/VoicrIntelligence; sourceTree = SOURCE_ROOT; };
@@ -441,6 +443,7 @@
 		4900433B3B2F9943A1379140 /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				4DC8E2FB2B7AE3E593F80AF5 /* AIEngineSheetTests.swift */,
 				19E2702CD0C96FC26157FAD4 /* ContextDetectorTests.swift */,
 				2C1FE37AFBA4AE1D22B36171 /* DateGroupTests.swift */,
 				6ECE83412C3AB3D7AAB5E7BF /* FeedbackHelpersTests.swift */,
@@ -884,6 +887,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				17A644E090A1EA58818E847F /* AIEngineSheetTests.swift in Sources */,
 				0B861D3F230B9A2A45B2B638 /* AISettingsTests.swift in Sources */,
 				DE909986FC4BD3E534A3D24D /* AppDelegateTests.swift in Sources */,
 				D112DE0870BAC4752E162368 /* AppLinksTests.swift in Sources */,

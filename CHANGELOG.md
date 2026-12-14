@@ -4,6 +4,10 @@ All notable changes to Voicr Desktop for macOS are listed here. The format follo
 
 ## Unreleased
 
+### Fixed
+- If you enter a cloud AI key in Settings → AI Engine and press Done without testing it, Voicr now asks whether to start using it. Before, the previous engine stayed in use without saying so.
+- When your account with an AI provider has no credit, Voicr says so and points you to its billing settings, instead of reporting rate limiting and telling you to try again shortly.
+
 ## 3.2.2 — 2026-12-14
 
 ### Added

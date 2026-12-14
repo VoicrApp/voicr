@@ -60,6 +60,38 @@ struct StatusMappingTests {
         #expect(mapGenerationStatus(429, body: Data()) == .rateLimited)
     }
 
+    /// OpenAI's shape for an account with no credit. Reported as rate limiting, the
+    /// user was told to try again shortly and their new key never became the engine.
+    @Test("OpenAI's insufficient_quota 429 is a billing problem, not rate limiting")
+    func insufficientQuotaIsBilling() {
+        let body = Data(#"""
+            {"error":{"message":"You exceeded your current quota, please check your plan and billing details.",\#
+            "type":"insufficient_quota","param":null,"code":"insufficient_quota"}}
+            """#.utf8)
+        #expect(mapProbeStatus(429, body: body) == .insufficientCredit)
+        #expect(mapGenerationStatus(429, body: body) == .insufficientCredit)
+    }
+
+    @Test("A 429 for request rate stays rate limiting")
+    func requestRate429StaysRateLimited() {
+        let body = Data(#"{"error":{"message":"Rate limit reached","type":"requests","code":"rate_limit_exceeded"}}"#.utf8)
+        #expect(mapProbeStatus(429, body: body) == .rateLimited)
+        #expect(mapGenerationStatus(429, body: body) == .rateLimited)
+    }
+
+    @Test("402 Payment Required is a billing problem")
+    func paymentRequiredIsBilling() {
+        let body = Data(#"{"error":{"message":"Insufficient Balance"}}"#.utf8)
+        #expect(mapProbeStatus(402, body: body) == .insufficientCredit)
+        #expect(mapGenerationStatus(402, body: body) == .insufficientCredit)
+    }
+
+    @Test("No credit isn't retried — another attempt can't help")
+    func insufficientCreditNotRetried() {
+        #expect(!RetryingAdapter.isRetryable(.insufficientCredit))
+        #expect(RetryingAdapter.isRetryable(.rateLimited))
+    }
+
     @Test("A 400 that complains about the API key is reported as a credential problem")
     func badRequestAboutKey() {
         let body = Data(#"{"error":{"message":"Incorrect API key provided"}}"#.utf8)
