@@ -55,6 +55,7 @@ VoicrDesktop/
 VoicrDesktopTests/       — XCTest files covering App, Core, Features
 THIRD_PARTY_NOTICES.md   — Licenses of bundled third-party code; shipped inside the app
 docs/adr/                — Architecture Decision Records (`/adr`)
+docs/images/             — README icon and screenshots (light/dark, copied from the website)
 .github/                 — CI (tests.yml), Dependabot, issue and PR templates
 ```
 
