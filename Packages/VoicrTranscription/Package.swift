@@ -17,7 +17,7 @@ let package = Package(
         // transcription behavior on a fresh clone or in CI with nothing in the
         // diff to explain it. Bumps are deliberate: raise the version, run the
         // package tests, dictate for real, then commit.
-        .package(url: "https://github.com/argmaxinc/WhisperKit", exact: "1.0.0"),
+        .package(url: "https://github.com/argmaxinc/WhisperKit", exact: "1.2.0"),
     ],
     targets: [
         .target(
